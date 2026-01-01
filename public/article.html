@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Článku - Smart Home News</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content="Detail Článku - Smart Home News">
+    <meta property="og:description" content="Přečtěte si nejnovější článek ze světa Smart Home.">
+    <meta property="og:image" content="/icons/icon-512.png">
+    <meta property="og:type" content="article">
+</head>
+
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress"
+        style="position:fixed; top:0; left:0; height:4px; background:linear-gradient(to right, #6366f1, #ec4899); width:0%; z-index:1001; transition: width 0.1s;">
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-light)">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                SMART<span class="highlight">HOME</span> NEWS
+            </a>
+            <div class="nav-links">
+                <button id="lang-toggle" class="btn-icon-small" onclick="toggleLanguage()" title="Switch Language"
+                    style="margin-right: 0.5rem; font-weight:bold; background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; height: 32px; cursor: pointer; color: var(--text-main);">
+                    CZ
+                </button>
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Přepnout tmavý režim"
+                    title="Přepnout režim">
+                    <!-- Default to Sun Icon (will be updated by JS) -->
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <a href="admin.html" class="admin-link" data-i18n="nav.admin">Administrace</a>
+                <a href="index.html" class="admin-link" style="margin-left: 0.5rem;" data-i18n="nav.home">Domů</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container article-container">
+        <div id="article-detail" class="article-content">
+            <div class="loading">Načítám článek...</div>
+        </div>
+
+        <!-- Social Share (Floating) -->
+        <div class="social-share">
+            <a href="#" class="share-btn twitter">𝕏</a>
+            <a href="#" class="share-btn facebook">F</a>
+            <a href="#" class="share-btn linkedin">in</a>
+        </div>
+
+        <!-- Related Articles & Newsletter -->
+        <div class="container section-related">
+            <h3>Mohlo by vás zajímat</h3>
+            <div id="related-posts" class="posts-grid" style="margin-top:1rem;"></div>
+
+            <div class="newsletter-box">
+                <h4>📬 Týdenní přehled trendů</h4>
+                <p>Nenechte si ujít novinky ze světa Smart Home.</p>
+                <div class="form-group flex-row" style="max-width:400px; margin:1rem auto;">
+                    <input type="email" placeholder="Váš email...">
+                    <button class="btn-primary" onclick="alert('Díky za odběr!')">Odebírat</button>
+                </div>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="comments-section"
+                style="margin-top:4rem; max-width:800px; margin-left:auto; margin-right:auto;">
+                <h3>Diskuze</h3>
+
+                <form id="comment-form"
+                    style="margin-bottom:2rem; background:var(--surface); padding:1.5rem; border-radius:var(--radius); border:1px solid var(--border);">
+                    <div class="form-group">
+                        <label>Jméno</label>
+                        <input type="text" id="comment-author" required placeholder="Vaše jméno">
+                    </div>
+                    <div class="form-group">
+                        <label>Komentář</label>
+                        <textarea id="comment-text" rows="3" required placeholder="Napište názor..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:auto;">Odeslat komentář</button>
+                </form>
+
+                <div id="comments-list">
+                    <!-- Comments loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Smart Home News. Powered by Future.</p>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

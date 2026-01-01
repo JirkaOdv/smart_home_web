@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Jak funguje AI?",
+    "categoryId": 1,
+    "image": "https://placehold.co/600x400",
+    "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "tags": [
+      "Video",
+      "AI"
+    ],
+    "content": "<p>Vysvětlen&iacute; uměl&eacute; inteligence.</p>",
+    "id": 1767132134391,
+    "date": "2025-12-30"
+  },
+  {
+    "title": "Jak funguje AI?",
+    "categoryId": 1767131249969,
+    "image": "https://placehold.co/600x400",
+    "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "tags": [
+      "Video",
+      "AI"
+    ],
+    "content": "Vysvětlení umělé inteligence.",
+    "id": 1767131329142,
+    "date": "2025-12-30"
+  },
+  {
+    "title": "Test",
+    "image": "https://as.ct",
+    "content": "ttstas",
+    "id": 1767130632290,
+    "date": "2025-12-30"
+  },
+  {
+    "title": "Test Post",
+    "image": "https://placehold.co/600x400",
+    "content": "This is a test post.",
+    "id": 1767130571052,
+    "date": "2025-12-30"
+  },
+  {
+    "id": 1,
+    "title": "Budoucnost chytrého osvětlení",
+    "image": "https://images.unsplash.com/photo-1558002038-109177381792?auto=format&fit=crop&w=800&q=80",
+    "content": "Philips Hue představilo novou řadu světel, která se dokonale přizpůsobí vašemu biorytmu. Ráno vás jemně probudí studeným modrým světlem, večer naopak připraví na spánek teplými tóny...",
+    "date": "2024-12-29"
+  },
+  {
+    "id": 2,
+    "title": "Robotický vysavač, který vidí",
+    "image": "https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?auto=format&fit=crop&w=800&q=80",
+    "content": "Nový model od Roborock využívá AI kameru k rozpoznávání překážek. Už se nezamotané do kabelů a pozná rozdíl mezi kobercem a dřevěnou podlahou.",
+    "date": "2024-12-28"
+  }
+]

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home News</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content="Smart Home News">
+    <meta property="og:description" content="Budoucnost je Teď. Novinky ze světa IoT.">
+    <meta property="og:image" content="/icons/icon-512.png">
+    <meta property="og:type" content="website">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-light)">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                SMART<span class="highlight">HOME</span> NEWS
+            </a>
+            <div class="nav-links">
+                <button id="lang-toggle" class="btn-icon-small" onclick="toggleLanguage()" title="Switch Language"
+                    style="margin-right: 0.5rem; font-weight:bold; background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; height: 32px; cursor: pointer; color: var(--text-main);">
+                    CZ
+                </button>
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Přepnout tmavý režim"
+                    title="Přepnout režim">
+                    <!-- Default to Sun Icon (will be updated by JS) -->
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <a href="admin.html" class="admin-link" data-i18n="nav.admin">Administrace</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <h1><span data-i18n="app.slogan">Budoucnost je Teď</span></h1>
+            <p data-i18n="app.desc">Nejnovější trendy a zprávy ze světa chytré domácnosti a IoT.</p>
+        </div>
+    </header>
+
+    <div class="container main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <input type="text" id="search-input" class="search-box" placeholder="Hledat..."
+                data-i18n="search.placeholder">
+
+            <h3 data-i18n="admin.categories">Složky</h3>
+            <ul id="category-filter" class="category-list">
+                <!-- Loaded dynamically -->
+                <li class="category-item active" onclick="filterByCategory(null)" data-i18n="filter.all">Vše</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main style="flex: 1;">
+            <div id="posts-grid" class="posts-grid" style="padding: 0;">
+                <!-- Posts will be loaded here via JS -->
+                <div class="loading">Načítám novinky...</div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Smart Home News. Powered by Future.</p>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('SW registered:', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('SW registration failed:', err);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>

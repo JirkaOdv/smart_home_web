@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHN Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({
+            selector: '#post-content',
+            height: 400,
+            plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount checklist mediaembed casechange export formatpainter pageembed linkchecker a11ychecker tinymcespellchecker permanentpen powerpaste advtable advcode editimage tinycomments tableofcontents footnotes mergetags autocorrect',
+            toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table mergetags | asd | addcomment showcomments | spellcheckdialog a11ycheck typography | align lineheight | checklist numlist bullist indent outdent | emoticons charmap | removeformat',
+            tinycomments_mode: 'embedded',
+            skin: (window.matchMedia("(prefers-color-scheme: dark)").matches ? "oxide-dark" : "oxide"),
+            content_css: (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default")
+        });
+    </script>
+    <style>
+        /* Force hide TinyMCE warnings */
+        .tox-notifications-container,
+        .tox-notification {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+    </style>
+</head>
+
+<body class="admin-page">
+
+    <!-- Login Section -->
+    <div id="login-section" class="container" style="max-width: 400px; margin-top: 100px;">
+        <div class="admin-card">
+            <h2 style="text-align: center;">Přihlášení</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Uživatel</label>
+                    <input type="text" id="username" required placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label>Heslo</label>
+                    <input type="password" id="password" required placeholder="smart123">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Přihlásit</button>
+            </form>
+            <p id="login-error" style="color: #ef4444; text-align: center; margin-top: 1rem;"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Section (Sidebar Layout) -->
+    <div id="dashboard-section" class="admin-wrapper hidden">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h3>SHN Admin</h3>
+            </div>
+            <nav class="admin-nav">
+                <a href="#" class="nav-item active" onclick="switchAdminView('dashboard')"
+                    data-i18n="admin.dashboard">🏠 Nástěnka</a>
+                <a href="#" class="nav-item" onclick="switchAdminView('add')" data-i18n="admin.add_post">➕ Nový
+                    Článek</a>
+                <a href="#" class="nav-item" onclick="switchAdminView('list')" data-i18n="admin.all_posts">📝 Všechny
+                    Články</a>
+                <a href="#" class="nav-item" onclick="switchAdminView('categories')" data-i18n="admin.categories">📂
+                    Kategorie</a>
+                <a href="index.html" class="nav-item"
+                    style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);" data-i18n="nav.back">⬅ Zpět
+                    na web</a>
+                <a href="#" class="nav-item text-danger" onclick="logout()" data-i18n="nav.logout">🚪 Odhlásit</a>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <!-- VIEW: Dashboard -->
+            <section id="view-dashboard" class="admin-view">
+                <h2 data-i18n="admin.welcome">Vítejte v administraci</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 data-i18n="admin.stats_posts">Články</h3>
+                        <p class="stat-number" id="stats-posts-count">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 data-i18n="admin.stats_cats">Kategorie</h3>
+                        <p class="stat-number" id="stats-cats-count">-</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem;" data-i18n="admin.activity_wall">Aktivita ("Wall")</h3>
+                <div id="activity-feed" class="activity-feed">
+                    <!-- Loaded via JS -->
+                </div>
+            </section>
+
+            <!-- VIEW: Add Post -->
+            <section id="view-add" class="admin-view hidden">
+                <h2 data-i18n="admin.add_new_title">Přidat novinku</h2>
+                <form id="post-form">
+                    <div class="form-group">
+                        <label data-i18n="form.title">Titulek</label>
+                        <input type="text" id="post-title" required placeholder="Co se stalo?"
+                            data-i18n="search.placeholder">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="form.category">Kategorie</label>
+                        <select id="post-category" required>
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Obrázek (Nahrát soubor)</label>
+                        <input type="file" id="post-file-input" accept="image/*">
+                        <input type="hidden" id="post-image"> <!-- Stores the URL -->
+                        <div id="image-preview" style="margin-top: 10px;"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Video (YouTube URL)</label>
+                        <input type="url" id="post-video" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="form.content">Obsah</label>
+                        <textarea id="post-content" rows="10" placeholder="Text článku..."
+                            data-i18n="search.placeholder"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="form.tags">Tagy (čárkou)</label>
+                        <input type="text" id="post-tags" placeholder="iot, security, apple">
+                    </div>
+
+                    <button type="submit" class="btn-primary" data-i18n="form.publish">Publikovat</button>
+                </form>
+            </section>
+
+            <!-- VIEW: List Posts -->
+            <section id="view-list" class="admin-view hidden">
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:10px;">
+                    <h2 data-i18n="admin.all_posts">Spravovat články</h2>
+                    <div style="display:flex; gap:10px;">
+                        <select id="admin-sort-select"
+                            style="padding:0.5rem; border-radius:var(--radius); border:1px solid var(--border-color); background:var(--surface);">
+                            <option value="date-desc">Nejnovější</option>
+                            <option value="date-asc">Nejstarší</option>
+                            <option value="title-asc">A-Z</option>
+                            <option value="title-desc">Z-A</option>
+                        </select>
+                        <input type="text" id="admin-search-input" placeholder="🔍 Hledat..."
+                            style="padding:0.5rem; border-radius:var(--radius); border:1px solid var(--border-color); width:200px;"
+                            data-i18n="search.placeholder">
+                    </div>
+                </div>
+                <div id="posts-list">
+                    <!-- Loaded via JS -->
+                </div>
+            </section>
+
+            <!-- VIEW: Categories -->
+            <section id="view-categories" class="admin-view hidden">
+                <h2 data-i18n="admin.categories">Spravovat kategorie</h2>
+                <div class="admin-card">
+                    <form id="category-form" class="form-group flex-row">
+                        <input type="text" id="category-name" required placeholder="Nová kategorie..."
+                            data-i18n="form.add_cat">
+                        <button type="submit" class="btn-primary" data-i18n="form.add">Přidat</button>
+                    </form>
+                    <div id="categories-list" class="tags-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- UI Components -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Title</h3>
+            <p id="modal-message">Message</p>
+            <div id="modal-input-container" class="hidden">
+                <input type="text" id="modal-input" class="form-control">
+            </div>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn-secondary">Zrušit</button>
+                <button id="modal-confirm" class="btn-primary">Potvrdit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
